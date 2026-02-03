@@ -1,0 +1,11 @@
+.footer {
+  color: $main-grey-2;
+  background: $main-white;
+  padding-block: 16px;
+  border-top: 1px solid rgb(0 0 0 / 0.08);
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+}

@@ -1,0 +1,42 @@
+//region Colors
+//main
+$main-black: #141414;
+$main-bg: #f0f0ef;
+$main-white: #fff;
+$main-grey-2: #6d6d6d;
+$main-grey-light: #bdbdbd;
+$main-hover: #5d37aa;
+
+//extra
+$extra-sky-blue: #38ffdeee;
+$extra-lime: #aaff01;
+$extra-yellow: #ebeb2d;
+$extra-purple: #4c008e;
+$extra-blue: #5d5fef;
+
+//translucent
+$translucent-grey-10: #5e5e5e1a;
+
+//system
+$system-red: #cb4c46;
+$system-yellow: #ffc935;
+$system-green: #009650;
+//endregion
+
+//region Gradients
+//$surface-grey-horizontal: linear-gradient(270deg, $neutral-200 0%, transparent 100%);
+//$surface-grey-vertical: linear-gradient(360deg, $neutral-200 0%, transparent 100%);
+//endregion
+
+//region Effects
+$drop-shadow: 4px -4px 18.5px 0px rgb(0 0 0 / 0.25);
+$tabbar-shadow: 4px -4px 18.5px 0px rgb(0 0 0 / 0.25);
+//endregion
+
+//transition
+$transition: 0.3s;
+
+//region Fonts
+$font-title: 'Rubik', sans-serif;
+$font-base: 'Anonymous Pro', monospace;
+//endregion

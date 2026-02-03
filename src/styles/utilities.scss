@@ -1,0 +1,36 @@
+@use 'utils/variables' as *;
+
+.none {
+  display: none !important;
+}
+
+//#app {
+.text-bold,
+b {
+  font-weight: 700;
+}
+
+//.text-accent {
+//  color: $text-accent;
+//}
+//
+//.text-secondary {
+//  color: $text-secondary;
+//}
+//
+//.text-warning {
+//  color: $text-warning;
+//}
+//
+//.text-error {
+//  color: $text-error;
+//}
+//
+//.text-invert-60 {
+//  color: $text-invert-60;
+//}
+
+.line-through {
+  text-decoration: line-through;
+}
+//}

@@ -1,0 +1,74 @@
+@use '../utils/typography/composite' as *;
+
+//region Leads
+.lead1 {
+  @extend %lead1;
+}
+
+//endregion
+
+//region Headings
+h1,
+.h1 {
+  @extend %h1;
+}
+
+h2,
+.h2 {
+  @extend %h2;
+}
+
+.h2-uppercase {
+  @extend %h2-uppercase;
+}
+
+h3,
+.h3 {
+  @extend %h3;
+}
+
+h4,
+.h4 {
+  @extend %h4;
+}
+
+//endregion
+
+//region Paragraphs
+.p1 {
+  @extend %p1;
+}
+
+.p1-bold {
+  @extend %p1-bold;
+}
+
+.p2 {
+  @extend %p2;
+}
+
+.p2-bold {
+  @extend %p2-bold;
+}
+
+.p3 {
+  @extend %p3;
+}
+
+.p3-bold {
+  @extend %p3-bold;
+}
+
+.p4 {
+  @extend %p4;
+}
+
+.p4-bold {
+  @extend %p4-bold;
+}
+
+.p5 {
+  @extend %p5;
+}
+
+//endregion

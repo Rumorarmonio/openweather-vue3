@@ -1,0 +1,62 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.modal-overlay-enter-active,
+.modal-overlay-leave-active {
+  transition: opacity $transition ease;
+}
+
+.modal-overlay-enter-from,
+.modal-overlay-leave-to {
+  opacity: 0;
+}
+
+.modal-overlay-enter-to,
+.modal-overlay-leave-from {
+  opacity: 1;
+}
+
+/* Общая плавность для контента */
+.modal-left-enter-active,
+.modal-left-leave-active,
+.modal-right-enter-active,
+.modal-right-leave-active,
+.modal-center-enter-active,
+.modal-center-leave-active {
+  @include transition(transform, opacity);
+}
+
+.modal-left-enter-to,
+.modal-left-leave-from,
+.modal-right-enter-to,
+.modal-right-leave-from,
+.modal-center-enter-to,
+.modal-center-leave-from {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* LEFT: выезжает слева и уезжает влево */
+.modal-left-enter-from,
+.modal-left-leave-to {
+  transform: translate3d(-100%, 0, 0);
+  opacity: 0;
+}
+
+/* RIGHT: выезжает справа и уезжает вправо */
+.modal-right-enter-from,
+.modal-right-leave-to {
+  transform: translate3d(100%, 0, 0);
+  opacity: 0;
+}
+
+/* CENTER: снизу -> на место, закрытие: улетает вверх */
+.modal-center-enter-from {
+  transform: translate3d(0, 75%, 0);
+  opacity: 0;
+}
+
+.modal-center-leave-to {
+  transform: translate3d(0, -75%, 0);
+  opacity: 0;
+}

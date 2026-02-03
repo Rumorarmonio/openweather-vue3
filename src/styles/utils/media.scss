@@ -1,0 +1,107 @@
+@use 'sass:map';
+@use 'breakpoints' as *;
+
+//region Mixins
+@mixin max-breakpoint($breakpoint) {
+  @media screen and (max-width: $breakpoint - 1) {
+    @content;
+  }
+}
+
+@mixin min-breakpoint($breakpoint) {
+  @media screen and (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+//endregion
+
+//region Max
+@mixin desktop-2xl-1919 {
+  @include max-breakpoint(map.get($breakpoints, 'desktop-2xl-1920')) {
+    @content;
+  }
+}
+
+@mixin desktop-xl-1799 {
+  @include max-breakpoint(map.get($breakpoints, 'desktop-2xl-1800')) {
+    @content;
+  }
+}
+
+@mixin desktop-lg-1599 {
+  @include max-breakpoint(map.get($breakpoints, 'desktop-xl-1600')) {
+    @content;
+  }
+}
+
+@mixin desktop-1439 {
+  @include max-breakpoint(map.get($breakpoints, 'desktop-lg-1440')) {
+    @content;
+  }
+}
+
+@mixin laptop-1279 {
+  @include max-breakpoint(map.get($breakpoints, 'desktop-1280')) {
+    @content;
+  }
+}
+
+@mixin tablet-1023 {
+  @include max-breakpoint(map.get($breakpoints, 'laptop-1024')) {
+    @content;
+  }
+}
+
+@mixin mobile-767 {
+  @include max-breakpoint(map.get($breakpoints, 'tablet-768')) {
+    @content;
+  }
+}
+
+//endregion
+
+//region Min
+@mixin min-desktop-3xl-1920 {
+  @include min-breakpoint(map.get($breakpoints, 'desktop-3xl-1920')) {
+    @content;
+  }
+}
+
+@mixin min-desktop-2xl-1800 {
+  @include min-breakpoint(map.get($breakpoints, 'desktop-2xl-1800')) {
+    @content;
+  }
+}
+
+@mixin min-desktop-xl-1600 {
+  @include min-breakpoint(map.get($breakpoints, 'desktop-xl-1600')) {
+    @content;
+  }
+}
+
+@mixin min-desktop-lg-1440 {
+  @include min-breakpoint(map.get($breakpoints, 'desktop-lg-1440')) {
+    @content;
+  }
+}
+
+@mixin min-desktop-1280 {
+  @include min-breakpoint(map.get($breakpoints, 'desktop-1280')) {
+    @content;
+  }
+}
+
+@mixin min-laptop-1024 {
+  @include min-breakpoint(map.get($breakpoints, 'laptop-1024')) {
+    @content;
+  }
+}
+
+@mixin min-tablet-768 {
+  @include min-breakpoint(map.get($breakpoints, 'tablet-768')) {
+    @content;
+  }
+}
+
+//endregion

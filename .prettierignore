@@ -1,0 +1,9 @@
+node_modules
+dist
+.vscode
+coverage
+*.log
+
+# если есть сборочные артефакты/кеш
+.cache
+.temp

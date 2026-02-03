@@ -1,0 +1,39 @@
+.searchRow {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.searchButton {
+  height: 40px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+:global(.el-autocomplete) {
+  width: 100%;
+}
+
+:global(.el-autocomplete .el-input__wrapper) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+:global(.el-autocomplete .el-input__wrapper) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+:global(.el-popper__arrow) {
+  display: none;
+}
+
+.autocompletePopper {
+  margin-top: -6px !important;
+}

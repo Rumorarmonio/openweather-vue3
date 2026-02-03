@@ -1,0 +1,54 @@
+.location {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+
+  @include min-tablet-768 {
+    font-size: 20px;
+  }
+}
+
+.description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: $main-grey-2;
+}
+
+.icon {
+  --size: 100px;
+
+  @include size;
+
+  object-fit: contain;
+
+  @include mobile-767 {
+    --size: 72px;
+  }
+}
+
+.temperature {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+
+  @include mobile-767 {
+    font-size: 36px;
+  }
+}
+
+.feelsLike {
+  font-size: 13px;
+  line-height: 1.3;
+  color: $main-grey-2;
+}
+
+.metricLabel {
+  font-size: 13px;
+  color: $main-grey-2;
+}
+
+.metricValue {
+  font-size: 14px;
+  font-weight: 600;
+}

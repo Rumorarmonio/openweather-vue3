@@ -1,0 +1,42 @@
+@use 'functions' as *;
+
+//$spacing-values: (
+//  4: rem(4px),
+//  8: rem(8px),
+//  12: rem(12px),
+//);
+
+//.my-block {
+//  padding: map-get($spacing-values, 16);
+//}
+
+//@function spacing($key) {
+//  @return map-get($spacing-values, $key);
+//}
+
+//spacing
+$spacing-4px: rem(4px);
+$spacing-8px: rem(8px);
+$spacing-12px: rem(12px);
+$spacing-16px: rem(16px);
+$spacing-20px: rem(20px);
+$spacing-24px: rem(24px);
+$spacing-28px: rem(28px);
+$spacing-32px: rem(32px);
+$spacing-34px: rem(34px);
+$spacing-36px: rem(36px);
+$spacing-40px: rem(40px);
+$spacing-44px: rem(44px);
+$spacing-48px: rem(48px);
+$spacing-52px: rem(52px);
+$spacing-56px: rem(56px);
+$spacing-60px: rem(60px);
+$spacing-64px: rem(64px);
+$spacing-68px: rem(68px);
+$spacing-72px: rem(72px);
+$spacing-76px: rem(76px);
+$spacing-80px: rem(80px);
+$spacing-84px: rem(84px);
+$spacing-88px: rem(88px);
+$spacing-92px: rem(92px);
+$spacing-96px: rem(96px);

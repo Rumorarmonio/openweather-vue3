@@ -1,0 +1,24 @@
+@use 'sass:map';
+
+$breakpoints: (
+  desktop-3xl-1920: 1920px,
+  desktop-2xl-1800: 1800px,
+  desktop-xl-1600: 1600px,
+  desktop-lg-1440: 1440px,
+  desktop-1280: 1280px,
+  laptop-1024: 1024px,
+  tablet-768: 768px,
+  mobile-360: 360px,
+);
+
+$desktop-3xl-1920: map.get($breakpoints, 'desktop-3xl-1920');
+$desktop-2xl-1800: map.get($breakpoints, 'desktop-2xl-1800');
+$desktop-xl-1600: map.get($breakpoints, 'desktop-xl-1600');
+
+$desktop-lg-1440: map.get($breakpoints, 'desktop-lg-1440');
+$desktop-1280: map.get($breakpoints, 'desktop-1280');
+$laptop-1024: map.get($breakpoints, 'laptop-1024');
+$tablet-768: map.get($breakpoints, 'tablet-768');
+$mobile-360: map.get($breakpoints, 'mobile-360');
+
+$breakpoints-max-width: $desktop-3xl-1920;

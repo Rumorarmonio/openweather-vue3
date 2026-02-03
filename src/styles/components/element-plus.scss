@@ -1,0 +1,14 @@
+@use '../utils/mixins' as *;
+
+/* INPUT */
+.el-input__wrapper {
+  @include transition(border-color, box-shadow, background-color);
+}
+
+.el-input__inner {
+}
+
+/* BUTTON */
+.el-button {
+  @include transition(border-color, box-shadow, background-color, color);
+}

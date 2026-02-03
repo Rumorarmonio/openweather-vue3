@@ -1,0 +1,266 @@
+@use 'functions' as *;
+@use 'media' as *;
+@use 'variables' as *;
+@use 'spacings' as *;
+@use 'sass:string';
+@use 'sass:list';
+@use 'sass:meta';
+@use 'sass:map';
+
+@mixin hover {
+  @include has-hover {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin hover-active {
+  @include has-hover {
+    &:hover {
+      @content;
+    }
+  }
+
+  &:active {
+    @content;
+  }
+}
+
+@mixin has-hover {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin no-hover {
+  @media (hover: none) {
+    @content;
+  }
+}
+
+@mixin transition($args...) {
+  transition-property: $args;
+  transition-duration: $transition;
+  transition-timing-function: ease;
+}
+
+//@mixin transition($args...) {
+//  $properties: ();
+//  $duration: $transition;
+//  $timing: ease;
+//
+//  @each $arg in $args {
+//    $arg-str: #{$arg}; // превращаем в строку
+//    @if string.index($arg-str, 's') and (meta.type-of($arg) == 'number' or meta.type-of($arg) == 'string') {
+//      $duration: $arg;
+//    } @else if string.index($arg-str, 'ease') or $arg-str == 'linear' {
+//      $timing: $arg;
+//    } @else if $arg-str != '' {
+//      $properties: list.append($properties, $arg, comma);
+//    }
+//  }
+//
+//  transition-property: $properties;
+//  transition-duration: $duration;
+//  transition-timing-function: $timing;
+//}
+
+@mixin border($color: $main-grey-light, $radius: 0, $width: 1px, $style: solid) {
+  border: $width $style $color;
+
+  @if $radius != null and $radius > 0 {
+    border-radius: $radius;
+  }
+}
+
+@mixin font(
+  $fontSize: 16px,
+  $fontWeight: 400,
+  $lineHeight: null,
+  $letterSpacing: null,
+  $fontFamily: null,
+  $textTransform: null
+) {
+  font-size: rem($fontSize);
+  font-weight: $fontWeight;
+  line-height: $lineHeight;
+  letter-spacing: $letterSpacing;
+
+  @if $fontFamily != null {
+    font-family: $fontFamily;
+  }
+
+  @if $textTransform != null {
+    text-transform: $textTransform;
+  }
+}
+
+@mixin scrollbar-base($radius) {
+  &::-webkit-scrollbar {
+    &-track {
+      background: $neutral-300;
+      border-radius: $radius;
+    }
+
+    &-thumb {
+      background: $surface-accent;
+      border-radius: $radius;
+
+      &:active {
+        background: $accent-violet-light;
+      }
+    }
+  }
+}
+
+@mixin scrollbar($width: 6px, $radius: 10px) {
+  @include scrollbar-base($radius);
+
+  &::-webkit-scrollbar {
+    width: $width;
+  }
+}
+
+@mixin scrollbar-horizontal($height: 6px, $radius: 10px) {
+  @include scrollbar-base($radius);
+
+  padding-bottom: $height;
+
+  &::-webkit-scrollbar {
+    height: $height;
+  }
+}
+
+@mixin hide-scrollbar {
+  // Для IE, Edge и Firefox
+  -ms-overflow-style: none; // IE и Edge
+  scrollbar-width: none; // Firefox
+
+  // Для Chrome, Safari и Opera
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin size($variable: --size) {
+  width: var($variable);
+  height: var($variable);
+  //flex-shrink: 0;
+}
+
+@mixin before-after {
+  &::before,
+  &::after {
+    @content;
+  }
+}
+
+@mixin after {
+  & {
+    position: relative;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+
+    @content;
+  }
+}
+
+@mixin before {
+  & {
+    position: relative;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+
+    @content;
+  }
+}
+
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin hide-right-border-except($n) {
+  &:not(:nth-child(#{$n}n + #{$n}), :last-child)::after {
+    display: none;
+  }
+}
+
+@mixin adaptive-var-px($variable, $desktop-lg, $desktop, $laptop, $tablet, $mobile) {
+  @if $desktop-lg {
+    @include desktop-lg-1599 {
+      #{$variable}: #{add-px($desktop-lg)};
+    }
+  }
+
+  @if $desktop {
+    @include desktop-1439 {
+      #{$variable}: #{add-px($desktop)};
+    }
+  }
+
+  @if $laptop {
+    @include laptop-1279 {
+      #{$variable}: #{add-px($laptop)};
+    }
+  }
+
+  @if $tablet {
+    @include tablet-1023 {
+      #{$variable}: #{add-px($tablet)};
+    }
+  }
+
+  @if $mobile {
+    @include mobile-767 {
+      #{$variable}: #{add-px($mobile)};
+    }
+  }
+}
+
+@mixin adaptive-var($variable, $desktop-lg, $desktop, $laptop, $tablet, $mobile) {
+  @if $desktop-lg {
+    @include desktop-lg-1599 {
+      #{$variable}: #{rem($desktop-lg)};
+    }
+  }
+
+  @if $desktop {
+    @include desktop-1439 {
+      #{$variable}: #{rem($desktop)};
+    }
+  }
+
+  @if $laptop {
+    @include laptop-1279 {
+      #{$variable}: #{rem($laptop)};
+    }
+  }
+
+  @if $tablet {
+    @include tablet-1023 {
+      #{$variable}: #{rem($tablet)};
+    }
+  }
+
+  @if $mobile {
+    @include mobile-767 {
+      #{$variable}: #{rem($mobile)};
+    }
+  }
+}

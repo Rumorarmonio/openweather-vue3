@@ -1,0 +1,56 @@
+.card {
+  border: 1px solid rgb(15 23 42 / 0.08);
+  border-radius: 14px;
+}
+
+.body {
+  display: grid;
+  gap: 14px;
+}
+
+.topRow {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+}
+
+.titleColumn {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.iconWrap {
+  flex: 0 0 auto;
+}
+
+.temperatureRow {
+  display: grid;
+  gap: 6px;
+}
+
+.metrics {
+  display: flex;
+  gap: 12px;
+
+  @include mobile-767 {
+    flex-direction: column;
+  }
+}
+
+.metric {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 12px;
+  background: $main-bg;
+  border-radius: 12px;
+
+  @include mobile-767 {
+    min-height: 32px;
+  }
+}

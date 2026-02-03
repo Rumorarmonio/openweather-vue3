@@ -1,0 +1,109 @@
+@use '../mixins' as *;
+@use '../media' as *;
+@use '../variables' as *;
+
+//region Leads
+@mixin text-0px-lead1 {
+  @include font(32px, 500, 120%, -0.02em, $font-title, uppercase);
+}
+
+@mixin text-1024px-lead1 {
+  @include font(50px, 500, 100%, -0.02em, $font-title, uppercase);
+}
+
+@mixin text-1440px-lead1 {
+  @include font(60px, 500, 100%, -0.02em, $font-title, uppercase);
+}
+
+//endregion
+
+//region Headings
+@mixin text-0px-h1 {
+  @include font(38px, 500, 105%, 0, $font-title);
+}
+
+@mixin text-1024px-h1 {
+  @include font(48px, 500, 120%, 0, $font-title);
+}
+
+@mixin text-0px-h2 {
+  @include font(28px, 500, 114%, 0, $font-title, none);
+}
+
+@mixin text-1024px-h2 {
+  // важно: иначе uppercase останется с 0px
+  @include font(48px, 500, 120%, 0, $font-title, none);
+}
+
+@mixin text-0px-h2-uppercase {
+  @include font(30px, 500, 119%, 0, $font-title, uppercase);
+}
+
+@mixin text-1024px-h2-uppercase {
+  @include font(40px, 500, 110%, 0, $font-title, uppercase);
+}
+
+@mixin text-0px-h3 {
+  @include font(28px, 500, 114%, 0, $font-title, uppercase);
+}
+
+@mixin text-1024px-h3 {
+  @include font(32px, 500, 114%, 0, $font-title, uppercase);
+}
+
+@mixin text-0px-h4 {
+  @include font(22px, 500, 111%, 0, $font-title, uppercase);
+}
+
+@mixin text-1024px-h4 {
+  @include font(24px, 500, 116%, 0, $font-title, uppercase);
+}
+
+//endregion
+
+//region Paragraphs
+@mixin text-0px-p1 {
+  @include font(18px, 400, 111%, 0, $font-base);
+}
+
+@mixin text-1024px-p1 {
+  @include font(20px, 400, 118%, 0, $font-base);
+}
+
+@mixin text-0px-p1-bold {
+  @include font(18px, 700, 111%, 0, $font-base);
+}
+
+@mixin text-1024px-p1-bold {
+  @include font(20px, 700, 118%, 0, $font-base);
+}
+
+@mixin text-0px-p2 {
+  @include font(18px, 400, 132%, 0, $font-base);
+}
+
+@mixin text-0px-p2-bold {
+  @include font(20px, 700, 120%, 0, $font-base);
+}
+
+@mixin text-0px-p3 {
+  @include font(16px, 400, 120%, 0, $font-base);
+}
+
+@mixin text-0px-p3-bold {
+  @include font(16px, 700, 110%, 0, $font-base);
+}
+
+@mixin text-0px-p4 {
+  @include font(14px, 400, 120%, 0, $font-base);
+}
+
+@mixin text-0px-p4-bold {
+  @include font(14px, 700, 120%, 0, $font-base);
+}
+
+@mixin text-0px-p5 {
+  @include font(13px, 400, 130%, 0, $font-base);
+}
+
+//endregion

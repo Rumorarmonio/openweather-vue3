@@ -1,0 +1,150 @@
+@use 'utils/variables' as *;
+@use 'utils/spacings' as *;
+@use 'utils/typography/composite' as *;
+@use 'utils/media' as *;
+
+//html {
+//  scrollbar-gutter: stable;
+//}
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  letter-spacing: 0;
+  border: none;
+  scroll-behavior: smooth;
+  outline: none;
+  //outline: 1px solid red;
+}
+
+*::selection {
+  color: $main-white;
+  background: $main-hover;
+}
+
+:root {
+  //font-family: $font-base;
+  //background: $neutral-200;
+
+  margin: 0;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    'Noto Sans',
+    'Apple Color Emoji',
+    'Segoe UI Emoji';
+  //@extend %p3;
+
+  color: $main-black;
+  background: $main-bg;
+}
+
+#app {
+  @include laptop-1279 {
+    overflow-x: hidden;
+  }
+}
+
+//.page
+body {
+  margin: 0;
+  background: $main-bg;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  &.locked {
+    padding-right: var(--scrollbar-width);
+    overflow: hidden;
+  }
+}
+
+.swiper {
+  margin: unset;
+}
+
+.swiper-slide {
+  width: fit-content;
+  height: auto;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+li {
+  text-align: start;
+}
+
+img,
+button {
+  user-select: none;
+}
+
+p,
+ul,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+fieldset,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+//b {
+//  font-weight: unset;
+//}
+//
+//i {
+//  font-style: normal;
+//}
+
+a {
+  text-decoration: none;
+  color: unset;
+}
+
+u {
+  text-underline-offset: $spacing-4px;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: $spacing-4px;
+  }
+}
+
+button {
+  background: none;
+}
+
+input {
+  padding: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+
+  &:not(.no-padding) {
+    padding-inline: var(--padding);
+  }
+}
+
+.swiper-slide.-active {
+  pointer-events: unset;
+}

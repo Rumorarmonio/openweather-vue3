@@ -1,0 +1,33 @@
+@use 'utils/media' as *;
+@use 'utils/mixins' as *;
+@use 'utils/functions' as *;
+@use 'utils/variables' as *;
+@use 'utils/spacings' as *;
+
+:root {
+  //region Element-plus theme
+  --ds-control-height: 40px;
+
+  --ds-color-border: #{$main-grey-light};
+  --el-color-primary: #{$extra-blue};
+  --el-border-color: #{$main-grey-light};
+  --el-text-color-primary: #{$main-black};
+
+  --el-transition-duration: 0.3s;
+  //endregion
+
+  //region Variables
+  --scrollbar-width: 15px;
+  --transition: 0.3s;
+
+  --padding: #{$spacing-60px};
+  --padding-negative: calc(var(--padding) * -1);
+  --content: 960px;
+  --container: calc(var(--content) + (var(--padding) * 2));
+
+  --fluid-12-32: #{fluid(12px, 32px)};
+  --fluid-20-40: #{fluid-px(20px, 40px)};
+
+  @include adaptive-var(--padding, null, null, 24, null, 12);
+  //endregion
+}
